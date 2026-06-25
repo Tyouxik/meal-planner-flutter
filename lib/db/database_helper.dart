@@ -212,17 +212,6 @@ class DatabaseHelper {
     ''');
 
     await db.execute('''
-      CREATE TABLE ingredients (
-        id TEXT PRIMARY KEY,
-        recipe_id TEXT NOT NULL,
-        name TEXT NOT NULL,
-        quantity REAL NOT NULL,
-        unit TEXT NOT NULL,
-        FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE CASCADE
-      )
-    ''');
-
-    await db.execute('''
       CREATE TABLE meal_plans (
         id TEXT PRIMARY KEY,
         recipe_id TEXT NOT NULL,
@@ -244,9 +233,6 @@ class DatabaseHelper {
       )
     ''');
 
-    await db.execute(
-      'CREATE INDEX idx_ingredients_recipe ON ingredients (recipe_id)',
-    );
     await db.execute('CREATE INDEX idx_meal_plans_date ON meal_plans (date)');
 
     await db.execute('''

@@ -11,7 +11,7 @@
 - [x] 2.1 Create `PantryIngredient` model (id, name, categories list, createdAt) with `toMap`/`fromMap`
 - [x] 2.2 Create `RecipeIngredient` model (id, recipeId, pantryIngredientId, quantity, unit) with `toMap`/`fromMap`
 - [x] 2.3 Add `toPantryIngredient()` factory to `PantryIngredientCategory` for creating from seed data
-- [ ] 2.4 Remove old `Ingredient` model (or keep for backward compat during migration)
+- [x] 2.4 Remove old `Ingredient` model (or keep for backward compat during migration)
 
 ## 3. Provider
 

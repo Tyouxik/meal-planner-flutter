@@ -1,7 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meal_planner/providers/recipe_provider.dart';
 import 'package:meal_planner/models/recipe.dart';
-import 'package:meal_planner/models/ingredient.dart';
+import 'package:meal_planner/models/recipe_ingredient.dart';
+import 'package:meal_planner/models/pantry_ingredient.dart';
 
 void main() {
   group('RecipeProvider', () {
@@ -75,41 +76,73 @@ void main() {
     });
   });
 
-  group('Ingredient Model', () {
-    test('Ingredient.fromMap creates Ingredient correctly', () {
+  group('RecipeIngredient Model', () {
+    test('RecipeIngredient.fromMap creates correctly', () {
       final map = {
-        'id': 'ing-1',
+        'id': 'ri-1',
         'recipe_id': 'recipe-1',
-        'name': 'Flour',
+        'pantry_ingredient_id': 'pi-1',
         'quantity': 2.0,
-        'unit': 'cups',
+        'unit': 'cup',
       };
 
-      final ingredient = Ingredient.fromMap(map);
+      final ingredient = RecipeIngredient.fromMap(map);
 
-      expect(ingredient.id, equals('ing-1'));
+      expect(ingredient.id, equals('ri-1'));
       expect(ingredient.recipeId, equals('recipe-1'));
-      expect(ingredient.name, equals('Flour'));
+      expect(ingredient.pantryIngredientId, equals('pi-1'));
       expect(ingredient.quantity, equals(2.0));
-      expect(ingredient.unit, equals('cups'));
+      expect(ingredient.unit, equals('cup'));
     });
 
-    test('Ingredient.toMap converts to map correctly', () {
-      final ingredient = Ingredient(
-        id: 'ing-1',
+    test('RecipeIngredient.toMap converts correctly', () {
+      final ingredient = RecipeIngredient(
+        id: 'ri-1',
         recipeId: 'recipe-1',
-        name: 'Flour',
+        pantryIngredientId: 'pi-1',
         quantity: 2.0,
-        unit: 'cups',
+        unit: 'cup',
       );
 
       final map = ingredient.toMap();
 
-      expect(map['id'], equals('ing-1'));
+      expect(map['id'], equals('ri-1'));
       expect(map['recipe_id'], equals('recipe-1'));
-      expect(map['name'], equals('Flour'));
+      expect(map['pantry_ingredient_id'], equals('pi-1'));
       expect(map['quantity'], equals(2.0));
-      expect(map['unit'], equals('cups'));
+      expect(map['unit'], equals('cup'));
+    });
+  });
+
+  group('PantryIngredient Model', () {
+    test('PantryIngredient.fromMap creates correctly', () {
+      final map = {
+        'id': 'pi-1',
+        'name': 'Flour',
+        'categories': 'baking,dry-goods',
+        'created_at': DateTime(2024, 1, 1).millisecondsSinceEpoch,
+      };
+
+      final ingredient = PantryIngredient.fromMap(map);
+
+      expect(ingredient.id, equals('pi-1'));
+      expect(ingredient.name, equals('Flour'));
+      expect(ingredient.categories, equals(['baking', 'dry-goods']));
+    });
+
+    test('PantryIngredient.toMap converts correctly', () {
+      final ingredient = PantryIngredient(
+        id: 'pi-1',
+        name: 'Flour',
+        categories: ['baking', 'dry-goods'],
+        createdAt: DateTime(2024, 1, 1),
+      );
+
+      final map = ingredient.toMap();
+
+      expect(map['id'], equals('pi-1'));
+      expect(map['name'], equals('Flour'));
+      expect(map['categories'], equals('baking,dry-goods'));
     });
   });
 }
